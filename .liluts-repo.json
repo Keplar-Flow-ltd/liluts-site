@@ -1,0 +1,25 @@
+{
+  "repo": "liluts-site",
+  "org": "Keplar-Flow-ltd",
+  "full_name": "Keplar-Flow-ltd/liluts-site",
+  "description": "The liluts.xyz community website \u2014 Next.js 16, TypeScript, Tailwind CSS 4. The front door of the community.",
+  "topics": [
+    "liluts",
+    "open-source",
+    "mit-license",
+    "nextjs",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "sdg-1",
+    "sdg-4",
+    "sdg-8",
+    "sdg-9",
+    "frugal-ai",
+    "industry-5.0"
+  ],
+  "has_issues": true,
+  "has_discussions": true,
+  "license": "MIT",
+  "homepage": "https://liluts.xyz"
+}

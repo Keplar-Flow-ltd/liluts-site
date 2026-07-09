@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * liluts — Honeycomb Dark design tokens.
+ *
+ * Tailwind CSS 4 is configured CSS-first: every `--color-*`, `--font-*` and
+ * `--font-*` token here generates a matching utility (bg-night, text-electric,
+ * font-display, ...). The palette is intentionally small and tethered to the
+ * brand: night surfaces, one electric accent, amber for SDG highlights,
+ * emerald for human-outcome metrics.
+ */
+@theme {
+  /* Surfaces — Honeycomb Dark */
+  --color-night: #0b1220;
+  --color-surface: #0f1729;
+  --color-surface-2: #131d33;
+  --color-line: #1e2a44;
+
+  /* Accents */
+  --color-electric: #3b82f6;
+  --color-amber: #f59e0b;
+  --color-emerald: #10b981;
+
+  /* Text */
+  --color-ink: #e6edf7;
+  --color-muted: #8da2c0;
+
+  /* UN Sustainable Development Goal official colors */
+  --color-sdg-1: #e5243b; /* No Poverty */
+  --color-sdg-4: #c5192d; /* Quality Education */
+  --color-sdg-8: #a21942; /* Decent Work & Economic Growth */
+  --color-sdg-9: #fd6925; /* Industry, Innovation & Infrastructure */
+
+  /* Fonts — mapped to the next/font runtime CSS variables set in layout.tsx */
+  --font-sans: var(--font-body-var), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-var), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-var), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Honeycomb pattern background ──────────────────────────────
+ * A seamless pointy-top hexagon grid drawn as an encoded SVG tile.
+ * Stroke is electric-blue at 7% opacity so it reads as texture,
+ * not wallpaper. The math: side s=32 → tile 55.42 × 96, two
+ * offset rows per tile. "Little inside useful." */
+.bg-honeycomb {
+  background-color: var(--color-night);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='55.42'%20height='96'%20viewBox='0%200%2055.42%2096'%3E%3Cg%20fill='none'%20stroke='%233B82F6'%20stroke-width='1.5'%20stroke-opacity='0.07'%3E%3Cpolygon%20points='0,-16%2027.71,0%2027.71,32%200,48%20-27.71,32%20-27.71,0'/%3E%3Cpolygon%20points='55.42,-16%2083.13,0%2083.13,32%2055.42,48%2027.71,32%2027.71,0'/%3E%3Cpolygon%20points='27.71,32%2055.42,48%2055.42,80%2027.71,96%200,80%200,48'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 55.42px 96px;
+}
+
+/* A soft electric-blue radial glow, layered over the honeycomb. */
+.glow-electric {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    rgba(59, 130, 246, 0.18),
+    transparent 70%
+  );
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #ffffff;
+}
+
+* {
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* Respect reduced motion. The page ships almost no motion, but
+ * smooth-scroll and any future transition yield here. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
