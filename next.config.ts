@@ -3,16 +3,16 @@ import type { NextConfig } from "next";
 /**
  * Next.js configuration for the liluts landing page.
  *
- * The site is a statically-rendered marketing page: no images domain allow-list,
- * no experimental flags. Strict mode keeps contributor code honest.
- * redirects(): pretty URL for the Box Question page (static file in public/).
+ * Hosting: Cloudflare Pages (free tier) as a static export — `next build`
+ * emits `out/`. The Box Question bridge lives in functions/api/boxer.ts
+ * (Pages Function); redirects use public/_redirects (Pages-native), because
+ * redirects() is unsupported under output: "export".
  */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  async redirects() {
-    return [{ source: "/boxers", destination: "/boxers.html", permanent: false }];
-  },
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
