@@ -1,3 +1,4 @@
+import { BoxQuestion } from "@/components/box-question";
 import { Community } from "@/components/community";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
@@ -10,10 +11,10 @@ import { TwoTierModel } from "@/components/two-tier-model";
 /**
  * The liluts landing page.
  *
- * A single static route composing eight sections, top to bottom:
- * nav → hero → manifesto → tool catalog → impact dashboard →
- * community → two-tier model → footer. Everything is a server
- * component; there is no client JS, no analytics, no tracking.
+ * A single static route composing nine sections, top to bottom:
+ * nav → hero → box question → manifesto → tool catalog → impact
+ * dashboard → community → two-tier model → footer. Everything is a
+ * server component; there is no client JS, no analytics, no tracking.
  *
  * The wrapper is a flex column with `min-h-screen` so the footer
  * sticks to the bottom of the viewport on short content and is
@@ -25,6 +26,7 @@ export default function Page() {
       <Nav />
       <main className="flex-1">
         <Hero />
+        <BoxQuestion />
         <Manifesto />
         <ToolCatalog />
         <ImpactDashboard />
