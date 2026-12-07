@@ -85,7 +85,8 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line/60 pt-6 text-xs text-muted sm:flex-row sm:items-center">
           <p>© {year} Keplar Flow Limited · MIT licensed</p>
           <p className="font-mono">
-            SDG 1 · 4 · 8 · 9 · discord.gg/liluts · github.com/Keplar-Flow-ltd
+            SDG 1 · 4 · 8 · 9 · {site.discord.replace("https://", "")} ·
+            github.com/Keplar-Flow-ltd
           </p>
         </div>
       </div>
