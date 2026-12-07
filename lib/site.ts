@@ -10,7 +10,7 @@ export const site = {
   /** Canonical site URL, used for metadata. */
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://liluts.xyz",
   /** Discord invite. Powers every "Join the Discord" CTA. */
-  discord: process.env.DISCORD_INVITE_URL || "https://discord.gg/liluts",
+  discord: process.env.DISCORD_INVITE_URL || "https://discord.gg/Zm5BCP6xFv",
   /** GitHub org: Keplar Flow Limited's open-source home. */
   github: "https://github.com/Keplar-Flow-ltd",
   /** Twitter / X handle: @lilutshq. */
