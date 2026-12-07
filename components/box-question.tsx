@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 const cardBase =
   "relative flex flex-col rounded-2xl border bg-surface/60 p-6 sm:p-8";
 const chip =
@@ -142,7 +144,7 @@ export function BoxQuestion() {
             <span aria-hidden="true">◆</span>
           </a>
           <a
-            href="https://discord.gg/liluts"
+            href={site.discord}
             className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface/50 px-5 py-2.5 text-sm font-medium text-ink transition-all hover:border-electric/50 hover:bg-surface"
           >
             Join the Discord
